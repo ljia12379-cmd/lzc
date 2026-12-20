@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-daylight="vigil">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LZC · 14 岁生日快乐 | 十四岁手账蓝本</title>
+  <meta name="description" content="送给 lzc 的 14 岁专属个人网站生日礼物：吹灭 14 根生日蜡烛，翻看十四岁个人档案、热爱清单与互动祝福彩蛋。">
+  <meta name="theme-color" content="#1545B8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="publication-frame">
+    <div class="edge-line edge-line--top" aria-hidden="true">
+      <span id="edge-top-left">EDITION NO. 14 · LZC PERSONAL BINDER</span>
+      <span>十四岁生日纪念特辑 · 专属个人网页</span>
+    </div>
+
+    <div class="binder-shell">
+      <aside class="binder-spine" aria-label="手账装订书脊与章节进度">
+        <div class="spine-sticky">
+          <div class="spine-rings" aria-hidden="true">
+            <span class="spine-ring"></span>
+            <span class="spine-ring"></span>
+            <span class="spine-ring"></span>
+          </div>
+          <div class="spine-mark" id="spine-label">LZC · VOL.14</div>
+          <div class="spine-dots" role="navigation" aria-label="快速切换章节">
+            <button type="button" class="spine-dot" data-target="ritual" aria-label="跳转到点烛仪式" aria-current="true"></button>
+            <button type="button" class="spine-dot" data-target="profile" aria-label="跳转到个人档案"></button>
+            <button type="button" class="spine-dot" data-target="interests" aria-label="跳转到热爱清单"></button>
+            <button type="button" class="spine-dot" data-target="wishes" aria-label="跳转到拆祝福彩蛋"></button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="drafting-sheet">
+        <header class="masthead">
+          <a class="brand-mark" href="#ritual">
+            <span class="brand-word" id="brand-word">LZC · 14</span>
+            <span class="brand-sub">十四岁手账蓝本</span>
+          </a>
+
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-controls="nav-cluster">
+            <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+            <span>目录</span>
+          </button>
+
+          <div class="nav-cluster" id="nav-cluster">
+            <nav class="binder-nav" aria-label="主导航">
+              <a class="nav-tab is-active" href="#ritual" data-nav="ritual">点烛仪式</a>
+              <a class="nav-tab" href="#profile" data-nav="profile">个人档案</a>
+              <a class="nav-tab" href="#interests" data-nav="interests">热爱清单</a>
+              <a class="nav-tab" href="#wishes" data-nav="wishes">拆祝福彩蛋</a>
+            </nav>
+
+            <div class="utility-actions">
+              <button type="button" class="icon-pill" id="sound-toggle" aria-pressed="true" aria-label="切换生日音效">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path id="sound-wave-path" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"></path>
+                </svg>
+                <span id="sound-label">音效开</span>
+              </button>
+
+              <button type="button" class="icon-pill" id="customizer-toggle" aria-expanded="false" aria-controls="customizer-drawer">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 20h9"></path>
+                  <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+                </svg>
+                <span>自定义文案</span>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Collapsible Gift-Giver Customizer -->
+        <section class="customizer-drawer" id="customizer-drawer" aria-label="自定义 lzc 网站文案" hidden>
+          <div class="customizer-head">
+            <div>
+              <h2>自定义这份送给 lzc 的生日礼物</h2>
+              <p>修改后立即保存在当前浏览器并实时生效；送出前也可以一键复制配置代码，覆盖 <code>lzc-config.js</code> 永久写入静态文件。</p>
+            </div>
+            <button type="button" class="btn btn--secondary" id="close-customizer-btn">收起面板</button>
+          </div>
+          <form id="customizer-form">
+            <div class="customizer-grid">
+              <div class="field-group">
+                <label for="cfg-name">主角称呼 / 名字</label>
+                <input class="field-input" id="cfg-name" type="text" maxlength="20" required>
+              </div>
+              <div class="field-group">
+                <label for="cfg-date">生日日期标注</label>
+                <input class="field-input" id="cfg-date" type="text" maxlength="40">
+              </div>
+              <div class="field-group">
+                <label for="cfg-sender">送礼人署名</label>
+                <input class="field-input" id="cfg-sender" type="text" maxlength="30">
+              </div>
+              <div class="field-group">
+                <label for="cfg-motto">十四岁专属寄语</label>
+                <input class="field-input" id="cfg-motto" type="text" maxlength="80">
+              </div>
+              <div class="field-group field-group--full">
+                <label for="cfg-letter">开场祝福信正文（空行分段）</label>
+                <textarea class="field-textarea" id="cfg-letter" rows="4"></textarea>
+              </div>
+            </div>
+            <div class="customizer-actions">
+              <button type="submit" class="btn btn--primary">保存并更新页面</button>
+              <button type="button" class="btn btn--secondary" id="copy-config-btn">复制 lzc-config.js 代码</button>
+              <button type="button" class="btn btn--ghost" id="reset-config-btn">恢复默认文案</button>
+              <span class="status-toast" id="customizer-status" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </section>
+
+        <main id="main-content">
+          <!-- Opening Ritual: Hero & 14-Candle Celebration Ridge -->
+          <section class="hero-spread" id="ritual" aria-labelledby="hero-heading">
+            <div class="hero-main">
+              <div class="hero-copy">
+                <h1 class="hero-title" id="hero-heading">
+                  <span class="hero-name" id="hero-name-display">LZC</span><br>
+                  <em>十四岁</em>快乐
+                </h1>
+                <p class="hero-lead" id="hero-lead-display">
+                  这是为你亲手装订的 14 岁专属个人网站。先吹灭这一排 14 根生日蜡烛，再翻开属于你的档案页、热爱清单与隐藏祝福信封。
+                </p>
+                <div class="hero-actions">
+                  <button type="button" class="btn btn--primary" id="primary-blow-btn">
+                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M9.59 4.59A2 2 0 1 1 11 8H2"></path>
+                      <path d="M12.59 19.41A2 2 0 1 0 14 16H2"></path>
+                      <path d="M17.73 7.73A2.5 2.5 0 1 1 19.5 12H2"></path>
+                    </svg>
+                    <span id="primary-blow-label">一键吹灭 14 根蜡烛</span>
+                  </button>
+                  <a class="btn btn--secondary" href="#profile">翻看个人档案</a>
+                  <button type="button" class="btn btn--ghost" id="mic-blow-btn" aria-pressed="false">
+                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="2" width="6" height="11" rx="3"></rect>
+                      <path d="M5 10a7 7 0 0 0 14 0"></path>
+                      <line x1="12" y1="17" x2="12" y2="21"></line>
+                    </svg>
+                    <span id="mic-blow-label">麦克风吹气</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="specimen-card" aria-label="十四岁纪念刊号徽章">
+                <div class="specimen-top">
+                  <span>ISSUE / AGE</span>
+                  <span class="tabular" id="issue-code-display">NO. 014</span>
+                </div>
+                <div class="specimen-numeral-wrap">
+                  <div class="specimen-numeral tabular" id="age-specimen-display">14</div>
+                </div>
+                <div class="specimen-foot">
+                  <span id="specimen-recipient">致十四岁的 lzc</span>
+                  <span class="specimen-seal" id="specimen-seal">生日专属版</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Fold Anchor: Interactive 14-Candle Ridge -->
+            <div class="candle-ridge" id="candle-ridge" aria-label="14 根生日蜡烛互动台">
+              <div class="ridge-head">
+                <p class="ridge-title" id="ridge-status-text">14 根生日蜡烛已点亮 — 点击单根、左右划过或一键吹灭许愿</p>
+                <div class="ridge-meta">
+                  <div class="mic-meter" id="mic-meter" hidden>
+                    <span>对着麦克风吹气</span>
+                    <span class="mic-bar-track"><span class="mic-bar-fill" id="mic-bar-fill"></span></span>
+                  </div>
+                  <span class="tabular" id="candle-counter">已点亮 14 / 14</span>
+                </div>
+              </div>
+
+              <div class="candle-rack" id="candle-rack" role="group" aria-label="14 根可交互生日蜡烛"></div>
+
+              <div class="celebration-banner" id="celebration-banner" hidden>
+                <p><strong>14 根蜡烛已全部吹灭！</strong> 整页光感已切换为「14 岁启程」，第 4 封隐藏彩蛋信封也已为你自动解封。</p>
+                <a class="btn btn--primary" href="#wishes" id="jump-secret-btn">去拆第 4 封隐藏彩蛋</a>
+              </div>
+            </div>
+          </section>
+
+          <!-- SPREAD 2: Personal Dossier & 14-Year Milestone Ruler -->
+          <section class="binder-section" id="profile" aria-labelledby="profile-heading">
+            <div class="section-header">
+              <h2 class="section-heading" id="profile-heading">个人档案</h2>
+              <div class="section-meta">
+                <span>ARCHIVE · VOL.14</span>
+              </div>
+            </div>
+
+            <div class="dossier-grid">
+              <div class="emblem-plate">
+                <div class="emblem-top">
+                  <svg class="compass-svg" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                    <circle cx="60" cy="60" r="54" stroke="#1545B8" stroke-width="2"></circle>
+                    <circle cx="60" cy="60" r="44" stroke="#1545B8" stroke-width="1.2" stroke-dasharray="4 4"></circle>
+                    <line x1="60" y1="6" x2="60" y2="18" stroke="#1545B8" stroke-width="2"></line>
+                    <line x1="60" y1="102" x2="60" y2="114" stroke="#1545B8" stroke-width="2"></line>
+                    <line x1="6" y1="60" x2="18" y2="60" stroke="#1545B8" stroke-width="2"></line>
+                    <line x1="102" y1="60" x2="114" y2="60" stroke="#1545B8" stroke-width="2"></line>
+                    <circle cx="60" cy="60" r="28" fill="#1545B8"></circle>
+                    <text x="60" y="67" text-anchor="middle" fill="#F6F2E8" font-family="Archivo Black, sans-serif" font-size="24">14</text>
+                  </svg>
+                  <div class="emblem-caption">
+                    <h3 id="dossier-card-name">lzc · 第十四卷</h3>
+                    <p>从 1 岁到 14 岁的成长刻度标尺，点按任意年份查看对应节点寄语。</p>
+                    <span class="active-mood-stamp" id="active-mood-stamp">当前印章：今天我最大</span>
+                  </div>
+                </div>
+
+                <div class="ruler-block">
+                  <div class="ruler-header">
+                    <span>成长标尺（点击 1–14 岁刻度）</span>
+                    <span class="tabular" id="ruler-selected-year">YEAR 14 / 14</span>
+                  </div>
+                  <div class="milestone-ruler" id="milestone-ruler" role="group" aria-label="1 到 14 岁成长标尺"></div>
+                  <div class="milestone-readout" id="milestone-readout" aria-live="polite">
+                    <strong id="milestone-title">第 14 岁 · 全新主场</strong>
+                    <p id="milestone-note">今天的主角是十四岁的 lzc——这一页空白，等你亲手写满！</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dossier-ledger" aria-label="lzc 个人基础档案表">
+                <div class="ledger-row">
+                  <div class="ledger-key">主角代号</div>
+                  <div class="ledger-val ledger-val--large" id="ledger-name">lzc</div>
+                </div>
+                <div class="ledger-row">
+                  <div class="ledger-key">当前章节</div>
+                  <div class="ledger-val">
+                    14 岁 · 正式解锁第十四号个人特刊
+                    <span class="ledger-note">专属独立静态主页，电脑与手机皆可直接收藏打开</span>
+                  </div>
+                </div>
+                <div class="ledger-row">
+                  <div class="ledger-key">纪念日期</div>
+                  <div class="ledger-val" id="ledger-date">十四岁纪念日（可自定义日期）</div>
+                </div>
+                <div class="ledger-row">
+                  <div class="ledger-key">十四岁寄语</div>
+                  <div class="ledger-val" id="ledger-motto">把好奇留给世界，把尽兴留给十四岁的每一天。</div>
+                </div>
+                <div class="ledger-row">
+                  <div class="ledger-key">盖上今日心情</div>
+                  <div class="ledger-val">
+                    <div class="mood-picker" id="mood-picker" role="group" aria-label="选择十四岁今日心情印章"></div>
+                    <span class="ledger-note">点击即可为今天的手账盖章，刷新页面后仍会为你保留。</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SPREAD 3: Interests & Hobbies Specimen Archive -->
+          <section class="binder-section" id="interests" aria-labelledby="interests-heading">
+            <div class="section-header">
+              <h2 class="section-heading" id="interests-heading">热爱清单</h2>
+              <div class="section-meta">
+                <span>SPECIMEN INDEX</span>
+              </div>
+            </div>
+
+            <div class="filter-bar">
+              <div class="filter-tabs" id="interest-filters" role="group" aria-label="按分类筛选热爱条目"></div>
+              <span class="sample-disclaimer">标注「示例条目」的内容可随时新增或改成 lzc 的真实最爱</span>
+            </div>
+
+            <div class="interests-spread">
+              <article class="featured-specimen" id="featured-specimen" aria-live="polite">
+                <div class="specimen-plate-head">
+                  <span class="specimen-plate-code tabular" id="spec-code">SPEC-A1</span>
+                  <span class="specimen-plate-cat" id="spec-category">正在沉迷</span>
+                </div>
+                <div class="specimen-plate-body">
+                  <div class="specimen-visual-row">
+                    <div class="specimen-glyph-box" id="spec-icon-box" aria-hidden="true"></div>
+                    <div>
+                      <h3 id="spec-title">沉浸式游戏与冒险世界</h3>
+                    </div>
+                  </div>
+                  <p class="specimen-summary" id="spec-summary"></p>
+
+                  <div class="energy-meter">
+                    <div class="energy-meter-top">
+                      <span id="spec-energy-title">示例热爱指数</span>
+                      <span class="tabular" id="spec-energy-label">94%</span>
+                    </div>
+                    <div class="energy-track">
+                      <div class="energy-fill" id="spec-energy-fill" style="width: 94%;"></div>
+                    </div>
+                  </div>
+
+                  <div class="specimen-plate-foot">
+                    <button type="button" class="btn btn--primary" id="spec-boost-btn">
+                      <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path>
+                      </svg>
+                      <span id="spec-boost-label">点亮同频 (+0)</span>
+                    </button>
+                    <span class="specimen-hint" id="spec-note"></span>
+                  </div>
+                </div>
+              </article>
+
+              <div>
+                <ul class="specimen-list" id="specimen-list" aria-label="兴趣条目索引列表"></ul>
+
+                <!-- Intentional Blank / Unlit Specimen Slot -->
+                <div class="empty-slot-box">
+                  <button type="button" class="empty-slot-trigger" id="toggle-add-hobby-btn" aria-expanded="false" aria-controls="add-hobby-form">
+                    <strong>+ 空白卡位：写进一条 lzc 真正喜欢的事</strong>
+                    <span>OPEN SLOT</span>
+                  </button>
+                  <form class="add-hobby-form" id="add-hobby-form" hidden>
+                    <div class="field-group">
+                      <label for="new-hobby-title">兴趣名称</label>
+                      <input class="field-input" id="new-hobby-title" type="text" placeholder="例如：Minecraft 建筑、打羽毛球、听周杰伦" maxlength="28" required>
+                    </div>
+                    <div class="field-group">
+                      <label for="new-hobby-cat">归属分类</label>
+                      <select class="field-input" id="new-hobby-cat">
+                        <option value="正在沉迷">正在沉迷</option>
+                        <option value="日常快乐">日常快乐</option>
+                        <option value="14岁想试">14岁想试</option>
+                      </select>
+                    </div>
+                    <div class="field-group field-group--full">
+                      <label for="new-hobby-desc">一句话说明为什么喜欢</label>
+                      <input class="field-input" id="new-hobby-desc" type="text" placeholder="写一句只属于 lzc 的理由" maxlength="100" required>
+                    </div>
+                    <div class="field-group field-group--full">
+                      <button type="submit" class="btn btn--primary">收录到十四岁手账</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SPREAD 4: Interactive Birthday Wish Envelopes & Easter Eggs -->
+          <section class="binder-section" id="wishes" aria-labelledby="wishes-heading">
+            <div class="section-header">
+              <h2 class="section-heading" id="wishes-heading">拆祝福彩蛋</h2>
+              <div class="section-meta tabular" id="opened-envelope-count">已拆封 0 / 4 枚信封</div>
+            </div>
+
+            <div class="envelopes-grid">
+              <!-- Envelope 1: Opening Birthday Letter -->
+              <article class="envelope-card" id="env-letter" data-opened="false">
+                <div class="envelope-flap">
+                  <div class="envelope-title-wrap">
+                    <h3>写给十四岁的开场信</h3>
+                    <span class="envelope-status" data-status>封蜡待拆 · 点击开启</span>
+                  </div>
+                  <button type="button" class="wax-seal-btn" data-toggle-envelope="env-letter" aria-expanded="false">拆开信封</button>
+                </div>
+                <div class="envelope-body">
+                  <div class="envelope-sealed-view">
+                    <p class="envelope-sealed-preview">一封专门为 lzc 十四岁写下的正式开场信，盖着钴蓝与暖琥珀封蜡，等你亲手拆封。</p>
+                  </div>
+                  <div class="envelope-content" hidden>
+                    <div class="letter-paragraphs" id="letter-paragraphs"></div>
+                    <div class="letter-signature" id="letter-signature">—— 送你这份礼物的朋友</div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Envelope 2: 14th Birthday Fortune Dispenser -->
+              <article class="envelope-card" id="env-fortune" data-opened="false">
+                <div class="envelope-flap">
+                  <div class="envelope-title-wrap">
+                    <h3>十四岁幸运签筒</h3>
+                    <span class="envelope-status" data-status>封蜡待拆 · 内藏 12 支幸运签</span>
+                  </div>
+                  <button type="button" class="wax-seal-btn" data-toggle-envelope="env-fortune" aria-expanded="false">拆开抽签</button>
+                </div>
+                <div class="envelope-body">
+                  <div class="envelope-sealed-view">
+                    <p class="envelope-sealed-preview">拆开这枚手账票夹，随机撕下一张专属于十四岁的好运签条，看看新的一岁会先掉下哪份彩蛋。</p>
+                  </div>
+                  <div class="envelope-content" hidden>
+                    <div class="fortune-ticket" aria-live="polite">
+                      <span class="fortune-code tabular" id="fortune-code">NO.01 · 顺风签</span>
+                      <p class="fortune-text" id="fortune-text"></p>
+                    </div>
+                    <div class="inline-actions">
+                      <button type="button" class="btn btn--primary" id="draw-fortune-btn">再抽一支幸运签</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Envelope 3: Secret 14th-Year Wish Capsule -->
+              <article class="envelope-card" id="env-wishbox" data-opened="false">
+                <div class="envelope-flap">
+                  <div class="envelope-title-wrap">
+                    <h3>封存我的十四岁心愿</h3>
+                    <span class="envelope-status" data-status>封蜡待拆 · 写给自己看</span>
+                  </div>
+                  <button type="button" class="wax-seal-btn" data-toggle-envelope="env-wishbox" aria-expanded="false">打开心愿卡</button>
+                </div>
+                <div class="envelope-body">
+                  <div class="envelope-sealed-view">
+                    <p class="envelope-sealed-preview">留给 lzc 自己的秘密卡片：写下十四岁最想实现的一件事，盖章保存在本地浏览器里。</p>
+                  </div>
+                  <div class="envelope-content" hidden>
+                    <form class="wish-form" id="wish-form">
+                      <label for="wish-input" class="sr-only">输入你的十四岁心愿</label>
+                      <input class="field-input" id="wish-input" type="text" placeholder="写下十四岁想达成的一个小目标或愿望..." maxlength="80" required>
+                      <div class="inline-actions">
+                        <button type="submit" class="btn btn--primary">盖章封存心愿</button>
+                      </div>
+                    </form>
+                    <ul class="saved-wishes" id="saved-wishes" aria-label="已封存的十四岁心愿"></ul>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Envelope 4: Secret Candle-Unlock Commemorative Pass -->
+              <article class="envelope-card envelope-card--special" id="env-secret" data-opened="false" data-locked="true">
+                <div class="envelope-flap">
+                  <div class="envelope-title-wrap">
+                    <h3>第 14 号限定纪念通行证</h3>
+                    <span class="envelope-status" data-status id="secret-env-status">封印中 · 吹灭首屏全部 14 根蜡烛自动解封</span>
+                  </div>
+                  <button type="button" class="wax-seal-btn" id="secret-open-btn" data-toggle-envelope="env-secret" aria-expanded="false">查看彩蛋</button>
+                </div>
+                <div class="envelope-body">
+                  <div class="envelope-sealed-view" id="secret-locked-view">
+                    <p class="envelope-sealed-preview">吹灭首页全部 14 根生日蜡烛，即可自动解封这张专属纪念通行证，并生成可保存到电脑或手机的高清 14 岁纪念卡！</p>
+                    <div class="inline-actions">
+                      <a class="btn btn--secondary" href="#ritual">回到首屏吹蜡烛</a>
+                      <button type="button" class="btn btn--ghost" id="peek-secret-btn">提前解封看看</button>
+                    </div>
+                  </div>
+                  <div class="envelope-content" id="secret-unlocked-view" hidden>
+                    <div class="pass-preview">
+                      <div class="pass-preview-top">
+                        <span>OFFICIAL BIRTHDAY PASS</span>
+                        <span class="tabular" id="pass-serial">VOL.14 · #014</span>
+                      </div>
+                      <div class="pass-preview-main" id="pass-holder">LZC · 十四岁正式启程</div>
+                      <p class="pass-preview-note" id="pass-secret-note"></p>
+                    </div>
+                    <div class="inline-actions">
+                      <button type="button" class="btn btn--primary" id="download-pass-btn">保存我的 14 岁纪念卡 (PNG)</button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+        </main>
+
+        <footer class="colophon-footer">
+          <div class="colophon-brand">
+            <strong id="footer-brand">LZC · VOL.14 十四岁纪念特刊</strong>
+            <p>为 lzc 的 14 岁生日特别定制。纯静态 HTML / CSS / JS 构建，双击即可打开，也可随时修改 <code>lzc-config.js</code> 后分享托管。</p>
+          </div>
+          <div class="colophon-actions">
+            <button type="button" class="icon-pill" id="footer-relight-btn">重新点亮 14 根蜡烛</button>
+            <button type="button" class="icon-pill" id="footer-customizer-btn">自定义礼物文案</button>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <div class="edge-line edge-line--bottom" aria-hidden="true">
+      <span id="edge-bottom-left">HAPPY 14TH BIRTHDAY LZC</span>
+      <span class="tabular" id="edge-bottom-right">LIT 14 / 14 CANDLES · BINDER EDITION</span>
+    </div>
+  </div>
+
+  <script src="lzc-config.js"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
